@@ -1,0 +1,13 @@
+{
+  "model_type": "XGBRegressor",
+  "mae_minutes": 1.5,
+  "feature_importances": {
+    "hour": 0.7403,
+    "day_of_week": 0.0463,
+    "is_month_start": 0.0723,
+    "footfall": 0.0356,
+    "appt_count": 0.0194,
+    "digital_share": 0.0134,
+    "active_staff": 0.0728
+  }
+}

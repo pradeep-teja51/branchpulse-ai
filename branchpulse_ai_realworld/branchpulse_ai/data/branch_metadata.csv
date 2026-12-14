@@ -1,0 +1,6 @@
+branch_id,branch_name,city_zone,total_counters,kiosk_count,sla_target_minutes,base_daily_visits
+BR001,Metro Main Branch,Central,8,3,15,260
+BR002,Tech Park Hub,IT Corridor,6,4,12,210
+BR003,Suburban Market,West,5,2,18,190
+BR004,Old Town Square,Heritage,6,1,15,230
+BR005,University Campus,North,4,3,15,150

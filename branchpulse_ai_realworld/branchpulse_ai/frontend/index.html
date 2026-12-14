@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BranchPulse AI — Queue & Service Optimizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-[#f4f6fa] text-slate-800 min-h-screen flex font-sans">
+
+  <!-- Left Dark Navy Sidebar -->
+  <aside class="w-64 bg-[#1f293d] text-slate-200 flex-shrink-0 hidden md:flex flex-col justify-between h-screen sticky top-0 z-30">
+    <div class="overflow-y-auto">
+      <div class="px-5 py-5 border-b border-slate-700/60 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center font-bold text-white shadow-md flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-white leading-tight">BranchPulse AI</h1>
+          <p class="text-[11px] text-slate-400">Queue Management System</p>
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="px-3 py-4 space-y-1 text-[13px]">
+        <a href="#top-section" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-blue-600 text-white font-medium shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#live-queue" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          <span>Live Queue</span>
+        </a>
+        <a href="#prescriptions" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>AI Prescriptions</span>
+        </a>
+        <a href="#analytics" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Reports & Analytics</span>
+        </a>
+        <a href="#simulator" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span>What-If Simulator</span>
+        </a>
+        <a href="#feedback" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+          <span>Feedback NLP</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4">
+      <div class="bg-[#28354d] rounded-xl p-4 border border-slate-700/50">
+        <p class="text-xs text-slate-100 font-medium leading-relaxed">
+          Reduce Waiting Time.<br/>
+          Improve Service Flow.<br/>
+          Deliver Better Customer Experience.
+        </p>
+        <div class="mt-3 flex items-center gap-2 text-[11px] text-emerald-400 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="mlBadge">SQLite & AI Active</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header -->
+    <header class="bg-white border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+      <div>
+        <h2 class="text-xl font-bold text-slate-800 leading-tight">Dashboard</h2>
+        <p class="text-xs text-slate-500">Monitor your queue system performance in real-time</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openTokenModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm transition">
+          + Issue Live Token
+        </button>
+        <button onclick="downloadReport()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 transition">
+          Download Report
+        </button>
+        <select id="branchSelect" class="bg-slate-50 border border-slate-300 text-sm rounded-lg px-3 py-1.5 text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+        <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+          <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">BM</div>
+          <div class="hidden sm:block text-xs">
+            <p class="font-semibold text-slate-700">Hi, Admin</p>
+            <p class="text-slate-400 text-[11px]">Branch Manager</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-5 space-y-5 w-full">
+
+      <!-- 5 Colorful KPI Cards -->
+      <section id="top-section" class="scroll-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="rounded-xl p-4 text-white bg-gradient-to-br from-blue-500 to-blue-600 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-blue-100">Total Tokens</p>
+            <p id="kpiTotalTokens" class="text-2xl font-bold mt-1">--</p>
+            <p class="text-[11px] text-blue-100 mt-1.5">Saved in SQLite DB</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+        </div>
+
+        <div class="rounded-xl p-4 text-white bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-emerald-100">Digital Deflection</p>
+            <p id="kpiDigital" class="text-2xl font-bold mt-1">--%</p>
+            <p class="text-[11px] text-emerald-100 mt-1.5">Resolvable via App / Kiosk</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="rounded-xl p-4 text-white bg-gradient-to-br from-amber-500 to-orange-500 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-amber-100">Average Waiting Time</p>
+            <p id="kpiWait" class="text-2xl font-bold mt-1">-- min</p>
+            <p id="kpiProjected" class="text-[11px] text-white font-semibold mt-1.5">After AI: -- min</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="rounded-xl p-4 text-white bg-gradient-to-br from-violet-500 to-purple-600 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-purple-100">Active Counters</p>
+            <p id="kpiCounters" class="text-2xl font-bold mt-1">-- / --</p>
+            <p class="text-[11px] text-purple-100 mt-1.5">Staffed & Operational</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="rounded-xl p-4 text-white bg-gradient-to-br from-cyan-500 to-sky-500 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-cyan-100">No. of Walk-ins</p>
+            <p id="kpiWalkins" class="text-2xl font-bold mt-1">--</p>
+            <p class="text-[11px] text-cyan-100 mt-1.5">Non-appointment arrivals</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 2: Hourly Wait-Time Overview (Line) + Tokens by Service (Donut) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Hourly Wait-Time Forecast vs. Optimized Plan</h3>
+              <p class="text-xs text-slate-400">Apply AI prescriptions below to see the green optimized curve drop</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 font-medium">Today</span>
+          </div>
+          <canvas id="waitChart" height="125"></canvas>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-800">Tokens by Service</h3>
+            <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 font-medium">Today</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div class="relative max-w-[185px] mx-auto">
+              <canvas id="donutChart"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span class="text-[11px] text-slate-400">Total</span>
+                <span id="donutTotal" class="text-lg font-bold text-slate-800">--</span>
+              </div>
+            </div>
+            <div id="donutLegend" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 3: Live Queue + Avg Wait by Service (Bar) + Peak Hours Heatmap -->
+      <section id="analytics" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div id="live-queue" class="scroll-mt-24 lg:col-span-4 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-800">Live Queue & AI Triage</h3>
+            <span class="text-xs text-blue-600 font-semibold">Auto-Tagged</span>
+          </div>
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left text-xs">
+              <thead class="text-[11px] text-slate-400 border-b border-slate-100">
+                <tr>
+                  <th class="pb-2">Token No.</th>
+                  <th class="pb-2">Service</th>
+                  <th class="pb-2">Wait Time</th>
+                  <th class="pb-2">Action</th>
+                </tr>
+              </thead>
+              <tbody id="triageTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-800">Average Waiting Time (mins)</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">Today</span>
+          </div>
+          <canvas id="serviceBarChart" height="195"></canvas>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-800">Peak Hours</h3>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">Today</span>
+            </div>
+            <div id="heatmapGrid" class="space-y-1.5 text-[11px]"></div>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-[11px] text-slate-500">
+            <span>Low</span>
+            <div class="h-2.5 flex-1 mx-2 rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500"></div>
+            <span>High</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 4: Prescriptive AI + What-If Simulator + NLP Feedback -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div id="prescriptions" class="scroll-mt-24 lg:col-span-4 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-slate-800 mb-1">Prescriptive AI Recommendations</h3>
+          <p class="text-xs text-slate-400 mb-3">Explainable actions to prevent SLA breaches</p>
+          <div id="prescriptionList" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div id="simulator" class="scroll-mt-24 lg:col-span-4 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-sm font-bold text-slate-800">"What-If" Simulator</h3>
+            <span id="simEngineTag" class="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 font-semibold">Live</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">Test staff shortages or digital deflection live</p>
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="flex justify-between font-medium text-slate-700 mb-1">
+                <span>Staff Change (Counters)</span>
+                <span id="staffDeltaVal" class="font-bold text-blue-600">0</span>
+              </div>
+              <input id="staffDelta" type="range" min="-2" max="3" value="0" class="w-full accent-blue-600" />
+            </div>
+            <div>
+              <div class="flex justify-between font-medium text-slate-700 mb-1">
+                <span>Digital Kiosk Deflection (%)</span>
+                <span id="deflectVal" class="font-bold text-blue-600">20%</span>
+              </div>
+              <input id="deflectPct" type="range" min="0" max="60" step="5" value="20" class="w-full accent-blue-600" />
+            </div>
+            <div>
+              <div class="flex justify-between font-medium text-slate-700 mb-1">
+                <span>Footfall Surge (%)</span>
+                <span id="surgeVal" class="font-bold text-blue-600">0%</span>
+              </div>
+              <input id="surgePct" type="range" min="-20" max="50" step="5" value="0" class="w-full accent-blue-600" />
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-slate-500">Simulated Avg Wait</p>
+                <p id="simWait" class="text-xl font-bold text-slate-800">-- min</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] text-slate-500">SLA Compliance</p>
+                <p id="simSla" class="text-xl font-bold text-emerald-600">--%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="feedback" class="scroll-mt-24 lg:col-span-4 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-slate-800 mb-1">Voice-of-Customer (NLP)</h3>
+          <p class="text-xs text-slate-400 mb-3">Complaint drivers extracted from reviews</p>
+          <div id="nlpTopics" class="flex flex-wrap gap-1.5 mb-3"></div>
+          <div id="nlpComments" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- Bottom 5 Status Cards -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm">★</div>
+          <div>
+            <p class="text-[11px] text-slate-400">Customer Satisfaction</p>
+            <p id="bottomCsat" class="text-sm font-bold text-slate-800">-- / 5</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">📅</div>
+          <div>
+            <p class="text-[11px] text-slate-400">Total Appointments</p>
+            <p id="bottomAppts" class="text-sm font-bold text-slate-800">--</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-sm">!</div>
+          <div>
+            <p class="text-[11px] text-slate-400">SLA Breaches</p>
+            <p id="bottomBreaches" class="text-sm font-bold text-slate-800">--</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-sm">💬</div>
+          <div>
+            <p class="text-[11px] text-slate-400">Feedbacks</p>
+            <p id="bottomFeedbacks" class="text-sm font-bold text-slate-800">--</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm">✓</div>
+          <div>
+            <p class="text-[11px] text-slate-400">System Status</p>
+            <p class="text-sm font-bold text-emerald-600">All Systems Operational</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Issue Live Token Modal -->
+  <div id="tokenModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-800">Issue Live Customer Token</h3>
+        <button onclick="closeTokenModal()" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Customer Segment</label>
+          <select id="modalSegment" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+            <option value="Retail">Retail</option>
+            <option value="HNI/VIP">HNI / VIP</option>
+            <option value="Senior Citizen">Senior Citizen</option>
+            <option value="SME">SME Business</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Service Request</label>
+          <select id="modalService" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+            <option value="Passbook Print & Statement">Passbook Print & Statement</option>
+            <option value="KYC & Address Update">KYC & Address Update</option>
+            <option value="Cash Deposit/Withdrawal">Cash Deposit/Withdrawal</option>
+            <option value="Loan & Mortgage Inquiry">Loan & Mortgage Inquiry</option>
+            <option value="Account Opening">Account Opening</option>
+            <option value="Card / Cheque / NetBanking">Card / Cheque / NetBanking</option>
+          </select>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-700">
+          <input id="modalAppt" type="checkbox" class="rounded accent-blue-600" />
+          Customer has a pre-booked appointment
+        </label>
+        <button onclick="submitLiveToken()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition">
+          Generate Token & Run AI Triage
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentBranch = "BR001";
+    let waitChartInstance = null;
+    let donutChartInstance = null;
+    let barChartInstance = null;
+
+    const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#06b6d4", "#64748b"];
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach(l => {
+          l.classList.remove("bg-blue-600", "text-white", "shadow-sm");
+          l.classList.add("text-slate-300");
+        });
+        link.classList.add("bg-blue-600", "text-white", "shadow-sm");
+        link.classList.remove("text-slate-300");
+      });
+    });
+
+    function openTokenModal() { document.getElementById("tokenModal").classList.remove("hidden"); }
+    function closeTokenModal() { document.getElementById("tokenModal").classList.add("hidden"); }
+    function downloadReport() { window.location.href = `/api/report/${currentBranch}`; }
+
+    async function submitLiveToken() {
+      const customer_segment = document.getElementById("modalSegment").value;
+      const service_category = document.getElementById("modalService").value;
+      const is_appointment = document.getElementById("modalAppt").checked;
+
+      await fetch("/api/tokens/issue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ branch_id: currentBranch, customer_segment, service_category, is_appointment })
+      });
+      closeTokenModal();
+      await loadAll();
+    }
+
+    const barLabelsPlugin = {
+      id: "barLabels",
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        ctx.save();
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillStyle = "#334155";
+        ctx.textAlign = "center";
+        chart.data.datasets.forEach((dataset, i) => {
+          chart.getDatasetMeta(i).data.forEach((bar, index) => {
+            ctx.fillText(Math.round(dataset.data[index]), bar.x, bar.y - 6);
+          });
+        });
+        ctx.restore();
+      }
+    };
+
+    async function loadNetwork() {
+      const res = await fetch("/api/network");
+      const data = await res.json();
+      const select = document.getElementById("branchSelect");
+      select.innerHTML = "";
+      data.branches.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b.branch_id;
+        opt.textContent = `${b.branch_name} (${b.status})`;
+        if (b.branch_id === currentBranch) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    async function loadBranchDetail() {
+      const res = await fetch(`/api/branch/${currentBranch}`);
+      const d = await res.json();
+
+      document.getElementById("kpiTotalTokens").textContent = d.kpis.total_tokens.toLocaleString();
+      document.getElementById("kpiDigital").textContent = `${d.kpis.digital_potential_pct}%`;
+      document.getElementById("kpiWait").textContent = `${d.kpis.avg_wait} min`;
+      document.getElementById("kpiProjected").textContent = `After AI: ${d.kpis.projected_wait} min`;
+      document.getElementById("kpiCounters").textContent = `${d.kpis.active_counters} / ${d.kpis.total_counters}`;
+      document.getElementById("kpiWalkins").textContent = d.kpis.walk_ins.toLocaleString();
+      document.getElementById("donutTotal").textContent = d.kpis.total_tokens.toLocaleString();
+      document.getElementById("mlBadge").textContent = `SQLite + ${d.kpis.ml_engine}`;
+
+      document.getElementById("bottomCsat").textContent = `${d.kpis.csat} / 5`;
+      document.getElementById("bottomAppts").textContent = d.kpis.total_appointments.toLocaleString();
+      document.getElementById("bottomBreaches").textContent = d.kpis.sla_breaches.toLocaleString();
+      document.getElementById("bottomFeedbacks").textContent = d.kpis.total_feedbacks.toLocaleString();
+
+      const ctx = document.getElementById("waitChart").getContext("2d");
+      if (waitChartInstance) waitChartInstance.destroy();
+      waitChartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: d.hourly_forecast.map(h => h.hour),
+          datasets: [
+            {
+              label: "Predicted Wait (min)",
+              data: d.hourly_forecast.map(h => h.predicted_wait),
+              borderColor: "#3b82f6",
+              backgroundColor: "rgba(59, 130, 246, 0.08)",
+              tension: 0.35,
+              fill: true,
+            },
+            {
+              label: "After AI Prescriptions (min)",
+              data: d.hourly_forecast.map(h => h.optimized_wait),
+              borderColor: "#10b981",
+              backgroundColor: "rgba(16, 185, 129, 0.08)",
+              borderDash: [5, 5],
+              tension: 0.35,
+              fill: true,
+            }
+          ]
+        },
+        options: {
+          plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { x: { grid: { display: false } }, y: { grid: { color: "#f1f5f9" } } }
+        }
+      });
+
+      const dCtx = document.getElementById("donutChart").getContext("2d");
+      if (donutChartInstance) donutChartInstance.destroy();
+      donutChartInstance = new Chart(dCtx, {
+        type: "doughnut",
+        data: {
+          labels: d.services.map(s => s.service),
+          datasets: [{ data: d.services.map(s => s.count), backgroundColor: COLORS, borderWidth: 2, borderColor: "#ffffff" }]
+        },
+        options: { cutout: "66%", plugins: { legend: { display: false } } }
+      });
+
+      document.getElementById("donutLegend").innerHTML = d.services.map((s, idx) => `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${COLORS[idx % COLORS.length]}"></span>
+            <span class="truncate text-slate-600">${s.service}</span>
+          </div>
+          <span class="font-semibold text-slate-800 whitespace-nowrap">${s.pct}% <span class="text-slate-400 font-normal">(${s.count})</span></span>
+        </div>
+      `).join("");
+
+      const bCtx = document.getElementById("serviceBarChart").getContext("2d");
+      if (barChartInstance) barChartInstance.destroy();
+      barChartInstance = new Chart(bCtx, {
+        type: "bar",
+        data: {
+          labels: d.services.map(s => s.service.split(" ")[0]),
+          datasets: [{ label: "Avg Wait (min)", data: d.services.map(s => s.avg_wait), backgroundColor: COLORS, borderRadius: 6, barThickness: 24 }]
+        },
+        plugins: [barLabelsPlugin],
+        options: {
+          layout: { padding: { top: 20 } },
+          plugins: { legend: { display: false } },
+          scales: { x: { grid: { display: false }, ticks: { font: { size: 10 } } }, y: { grid: { color: "#f1f5f9" }, suggestedMax: 24 } }
+        }
+      });
+
+      const hm = document.getElementById("heatmapGrid");
+      let hmHtml = `<div class="grid grid-cols-7 gap-1 text-center font-semibold text-slate-400 mb-1"><div></div>${d.heatmap.days.map(day => `<div>${day}</div>`).join("")}</div>`;
+      d.heatmap.rows.forEach(r => {
+        hmHtml += `<div class="grid grid-cols-7 gap-1 items-center">
+          <div class="text-slate-500 font-medium">${r.hour}</div>
+          ${r.days.map(val => {
+            const color = val >= 19 ? "bg-rose-500 text-white" : val >= 15 ? "bg-orange-400 text-white" : val >= 11 ? "bg-amber-300 text-slate-800" : "bg-emerald-400 text-white";
+            return `<div class="h-6 rounded ${color} flex items-center justify-center text-[10px] font-semibold" title="${val} min">${Math.round(val)}</div>`;
+          }).join("")}
+        </div>`;
+      });
+      hm.innerHTML = hmHtml;
+
+      document.getElementById("triageTable").innerHTML = d.live_triage.slice(0, 5).map(t => {
+        const badge = t.triage_tag === "Priority Fast-Track" ? "bg-amber-100 text-amber-700" :
+                      t.triage_tag === "Digital Deflect" ? "bg-blue-100 text-blue-700" : "bg-emerald-100 text-emerald-700";
+        return `
+          <tr>
+            <td class="py-2 pr-2"><span class="px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${badge}">${t.token_id}</span></td>
+            <td class="py-2 pr-2 text-slate-600 truncate max-w-[115px]">${t.service_category}</td>
+            <td class="py-2 pr-2 font-semibold text-slate-800">${t.wait_minutes} mins</td>
+            <td class="py-2">
+              <button onclick="this.textContent='Sent ✓'; this.classList.add('bg-emerald-100','text-emerald-700')" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-50 text-slate-700 font-medium">
+                ${t.action_btn}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const appliedIds = new Set(d.kpis.applied_actions.map(a => a.id));
+      document.getElementById("prescriptionList").innerHTML = d.prescriptions.map(p => {
+        const isApplied = appliedIds.has(p.id);
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <div class="flex items-center justify-between text-[11px] mb-1">
+              <span class="font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700">${p.type}</span>
+              <span class="font-semibold text-amber-600">${p.priority}</span>
+            </div>
+            <h4 class="text-xs font-bold text-slate-800">${p.title}</h4>
+            <p class="text-[11px] text-slate-600 mt-1">${p.explanation}</p>
+            <p class="text-[11px] text-emerald-600 font-semibold mt-1.5">${p.expected_impact}</p>
+            <button onclick="applyAction('${p.id}', '${p.title.replace(/'/g, "\\'")}')" ${isApplied ? "disabled" : ""}
+              class="mt-2.5 w-full py-1.5 rounded-lg text-xs font-semibold transition ${isApplied ? "bg-emerald-100 text-emerald-700" : "bg-blue-600 hover:bg-blue-700 text-white"}">
+              ${isApplied ? "Applied & Staff Notified ✓" : p.action_label}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("nlpTopics").innerHTML = d.nlp_feedback.top_pain_points.map(t =>
+        `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-medium">${t.topic}: ${t.mentions}</span>`
+      ).join("");
+
+      document.getElementById("nlpComments").innerHTML = d.nlp_feedback.recent_comments.map(c => `
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px]">
+          <div class="flex justify-between text-slate-400 mb-1">
+            <span class="font-semibold text-amber-500">${"★".repeat(c.rating)} (${c.sentiment})</span>
+            <span>${c.timestamp}</span>
+          </div>
+          <p class="text-slate-700">"${c.comment_text}"</p>
+        </div>
+      `).join("");
+    }
+
+    async function applyAction(id, title) {
+      await fetch("/api/apply-action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ branch_id: currentBranch, recommendation_id: id, title })
+      });
+      await loadBranchDetail();
+    }
+
+    async function runSimulation() {
+      const staff_delta = parseInt(document.getElementById("staffDelta").value);
+      const digital_deflection_pct = parseInt(document.getElementById("deflectPct").value);
+      const demand_surge_pct = parseInt(document.getElementById("surgePct").value);
+
+      document.getElementById("staffDeltaVal").textContent = staff_delta > 0 ? `+${staff_delta}` : staff_delta;
+      document.getElementById("deflectVal").textContent = `${digital_deflection_pct}%`;
+      document.getElementById("surgeVal").textContent = `${demand_surge_pct > 0 ? "+" : ""}${demand_surge_pct}%`;
+
+      const res = await fetch("/api/simulate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ branch_id: currentBranch, staff_delta, digital_deflection_pct, demand_surge_pct })
+      });
+      const data = await res.json();
+      document.getElementById("simWait").textContent = `${data.simulated_wait} min`;
+      document.getElementById("simSla").textContent = `${data.projected_sla_compliance_pct}%`;
+      document.getElementById("simEngineTag").textContent = data.engine;
+    }
+
+    async function loadAll() {
+      await loadNetwork();
+      await loadBranchDetail();
+      await runSimulation();
+    }
+
+    document.getElementById("branchSelect").addEventListener("change", (e) => {
+      currentBranch = e.target.value;
+      loadAll();
+    });
+    ["staffDelta", "deflectPct", "surgePct"].forEach(id => {
+      document.getElementById(id).addEventListener("input", runSimulation);
+    });
+
+    loadAll();
+  </script>
+</body>
+</html>
